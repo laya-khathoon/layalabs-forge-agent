@@ -181,6 +181,15 @@ runs before a push, and the demo tasks are the real end-to-end check.
 MIT - see `LICENSE`.
 
 
+## Data flow
+
+The agent loop runs on TrueForge on the same machine, and the tools server is
+bound to localhost. What leaves the machine is the model traffic: the prompts and
+the file contents the agent reads go to whichever model provider you configure
+(a hosted Gemini model, or a local Ollama model where nothing leaves at all).
+Nothing else is uploaded, and no repository content is sent anywhere without the
+agent reading it as part of a task you asked for.
+
 ## Local tool server safety
 
 The HTTP MCP tool server listens on `127.0.0.1` only. Keep it local: do not
