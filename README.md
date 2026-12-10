@@ -127,6 +127,23 @@ Repository: `pallets/flask` at tag `3.1.3` (`git checkout 3.1.3`).
   message (or the fallback model takes over), and `git status` shows no
   changes.
 
+## Troubleshooting
+
+- **`422` or "model not found".** The model name must be fully qualified as
+  `provider/model`, for example `google-gemini/gemini-flash-lite-latest` or
+  `local-ollama/llama-3-2-3b`. A bare name is rejected.
+- **"Outbound URL blocked".** Start TrueForge in the same shell after setting
+  `OUTBOUND_URL_ALLOWED_HOSTS` as a JSON array, for example
+  `$env:OUTBOUND_URL_ALLOWED_HOSTS='["localhost","127.0.0.1"]'`. The comma form is
+  not valid JSON and fails.
+- **TrueForge disappears.** It runs in the foreground: closing its window stops
+  the server, and the extension then reports a connection error.
+- **The Forge settings are missing in VS Code.** They exist only inside the
+  Extension Development Host window that F5 opens, not in your normal window.
+- **The tools server is not reachable.** Start it with
+  `node out/mcpServer.js --http 8791` and point the `vscode-tools` connector at
+  http://localhost:8791/mcp.
+
 ## Settings
 
 | Setting | Default | Meaning |
