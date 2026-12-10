@@ -137,6 +137,16 @@ Repository: `pallets/flask` at tag `3.1.3` (`git checkout 3.1.3`).
 | `forge.mcpServerName` | `vscode-tools` | MCP connector name in TrueForge |
 | `forge.contextBudgetTokens` | `12000` | Budget for automatic context retrieval |
 
+## Checks
+
+```bash
+npm run compile            # TypeScript type-check and build to out/
+node security-check.cjs    # the local tool-server safety checks
+```
+
+There is no automated test suite yet. Compiling plus the security script is what
+runs before a push, and the demo tasks are the real end-to-end check.
+
 ## Repo layout
 
 - `src/extension.ts` - activation, commands, wiring
