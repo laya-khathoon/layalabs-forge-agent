@@ -13,7 +13,9 @@ is written to disk silently.
 
 Round 1 was submitted on 20 November 2026 with the write-up
 (`docs/writeup-draft.md`, exported as `forge-writeup.pdf`) and a demo video.
-Shortlist results are expected on 30 November 2026.
+The shortlist was expected on 30 November 2026. As of 10 December 2026 no
+result has been posted on the competition page and no shortlist email has
+arrived, so the status here stays "submitted".
 
 ## Starting point
 
