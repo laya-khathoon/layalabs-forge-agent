@@ -1,12 +1,18 @@
 const {spawn}=require('node:child_process');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
+ const server=path.join(__dirname,'out','mcpServer.js');
+ if(!fs.existsSync(server)){
+  console.error('out/mcpServer.js is missing. Build the extension first: npm run compile');
+  process.exitCode=1;
+  return;
+ }
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'forge-security-'));
  const root=path.join(dir,'workspace');fs.mkdirSync(root);fs.mkdirSync(root+'-private');
  fs.writeFileSync(path.join(root,'note.txt'),'safe text');fs.writeFileSync(path.join(root+'-private','secret.txt'),'not readable');
  fs.writeFileSync(path.join(root,'.env'),'not readable');fs.symlinkSync(path.join(root,'.env'),path.join(root,'env-alias'));fs.symlinkSync(root+'-private',path.join(root,'escape'));
  const port=18793;
- const proc=spawn(process.execPath,['out/mcpServer.js','--http',String(port)],{env:{...process.env,FORGE_WORKSPACE_ROOT:root,FORGE_ALLOW_COMMANDS:''},stdio:['ignore','pipe','pipe']});
+ const proc=spawn(process.execPath,[server,'--http',String(port)],{env:{...process.env,FORGE_WORKSPACE_ROOT:root,FORGE_ALLOW_COMMANDS:''},stdio:['ignore','pipe','pipe']});
  try {
   await new Promise((resolve,reject)=>{proc.stderr.once('data',resolve);proc.once('error',reject);setTimeout(()=>reject(Error('server did not start')),5000).unref()});
   const url=`http://127.0.0.1:${port}/mcp`;
