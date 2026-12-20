@@ -96,12 +96,21 @@ export function applyHunks(oldText: string, hunks: DiffHunk[], accepted: boolean
   return out.join("\n");
 }
 
-/** Render hunks as a unified diff for preview. */
+/** Render hunks as a unified diff for preview.
+ *
+ * The new-side line number is not the old one: every earlier hunk that added
+ * or removed lines shifts it. Carrying the running difference forward keeps
+ * the header honest, so the preview can be read as a real patch and applied
+ * with a tool that trusts the numbers.
+ */
 export function formatUnified(hunks: DiffHunk[], filePath: string): string {
   const header = `--- a/${filePath}\n+++ b/${filePath}`;
+  let shift = 0;
   const body = hunks
     .map((h) => {
-      const lines: string[] = [`@@ -${h.oldStart},${h.oldLines.length} +${h.oldStart},${h.newLines.length} @@`];
+      const newStart = h.oldStart + shift;
+      shift += h.newLines.length - h.oldLines.length;
+      const lines: string[] = [`@@ -${h.oldStart},${h.oldLines.length} +${newStart},${h.newLines.length} @@`];
       // Interleave removals then additions per hunk (good enough for review).
       for (const l of h.oldLines) {
         lines.push(`-${l}`);
