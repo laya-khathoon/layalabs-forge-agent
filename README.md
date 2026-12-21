@@ -47,6 +47,15 @@ VS Code extension (this repo)                TrueForge local server (npx @truefo
 - The editor's capabilities are exposed to the agent as **MCP tools**
   (`src/mcpServer.ts`), served over streamable HTTP. The agent, not the
   extension, decides what to read and change.
+- **How a hunk is applied** (`src/simpleDiff.ts`): `computeDiff` finds the
+  longest common subsequence of lines and groups the changes into hunks, each
+  carrying its 1-based line number in the original file. `applyHunks` applies
+  only the accepted hunks and keeps the original lines for the rejected ones,
+  so a half-accepted change leaves the untouched parts byte for byte as they
+  were. `formatUnified` prints those hunks as a patch, and the new-side line
+  number it writes is carried forward hunk by hunk, because every earlier
+  addition or removal shifts it; `reconstructFromUnified` reads that patch
+  back, so a preview and the text it produces cannot drift apart.
 - `propose_write` **never writes to disk**. It returns a unified diff;
   TrueForge pauses for tool approval, and the user then reviews the diff
   hunk by hunk in VS Code's native diff view. Every applied change can be
